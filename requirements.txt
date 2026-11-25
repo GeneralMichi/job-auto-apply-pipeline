@@ -1,0 +1,15 @@
+# Scraping multi-portal (LinkedIn, Indeed, Glassdoor)
+python-jobspy>=1.1.79
+
+# Automatización de navegador asíncrona para OCCMundial y Computrabajo
+playwright>=1.49.0
+
+# SDK oficial de Google Gemini (soporte nativo para Structured Outputs con Pydantic)
+google-genai>=1.5.0
+
+# Modelado de datos, tipado estricto y configuración desde .env
+pydantic>=2.10.0
+pydantic-settings>=2.7.0
+
+# Cliente HTTP asíncrono moderno para Discord Webhooks
+httpx>=0.28.1

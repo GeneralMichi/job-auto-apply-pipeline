@@ -1,0 +1,25 @@
+NOMBRE: [Tu Nombre Completo]
+UBICACIÓN: Ciudad de México (CDMX), México (Disponibilidad Remota, Híbrida en CDMX o Presencial en CDMX)
+PERFIL: Data Engineer / Data Scientist / AI Automation Engineer con experiencia diseñando pipelines ETL/ELT escalables, automatización con LLMs y desarrollo backend en Python y SQL.
+
+STACK TÉCNICO:
+- IA y Datos: Machine Learning, NLP, LLMs (Google Gemini), Ingeniería de Datos, procesos ETL/ELT.
+- Lenguajes: Python (Pandas, NumPy, Pydantic, Asyncio), SQL, TypeScript, Bash/PowerShell.
+- Backend y Automatización: FastAPI / NestJS, APIs REST, n8n, Playwright, Docker, Git.
+- Cloud y Bases de Datos: Google Cloud Platform (GCP, BigQuery, Cloud Storage), PostgreSQL, MySQL, MongoDB.
+
+EXPERIENCIA RELEVANTE:
+1. Data / AI Engineer | Empresa Tech | 2024 - Presente
+   - Diseño y operación de pipelines automatizados de extracción, validación y clasificación documental con Python y LLMs.
+   - Desarrollo de servicios backend y modelos relacionales en PostgreSQL con trazabilidad y auditoría.
+2. Python & Automation Developer | Consultora TI | 2023 - 2024
+   - Construcción de flujos ETL en Python/Pandas y automatización de reportes operativos.
+
+EDUCACIÓN Y CERTIFICACIONES:
+- Ingeniería en Computación / Sistemas / Comunicaciones y Electrónica.
+- Inglés: Intermedio-Avanzado (B2/C1).
+
+PREFERENCIAS DE BÚSQUEDA:
+- Roles objetivo: Data Scientist, Data Engineer, AI Engineer, Machine Learning Engineer, AI Automation Engineer, Python Backend Developer.
+- Modalidad: Remoto, Híbrido o Presencial en tu ciudad base. Horario estrictamente de Lunes a Viernes.
+- Descartar: Vacantes donde se trabaje sábados o fines de semana, empresas en lista de exclusión, soporte técnico nivel 1, Java/.NET legacy o vacantes que exijan +8 años de experiencia.

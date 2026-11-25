@@ -1,0 +1,39 @@
+# Variables de entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Datos locales: SQLite, cookies y sesiones persistentes de Playwright
+data/*
+!data/.gitkeep
+
+# Logs de ejecución y capturas de pantalla de errores
+logs/*
+!logs/.gitkeep
+
+# Perfil personal real y CVs PDF personales (no versionar datos sensibles en GitHub)
+profile/*.pdf
+profile/cv_base.txt
+!profile/cv_base.example.txt
+
+# Entornos virtuales de Python
+.venv/
+venv/
+ENV/
+env/
+
+# Caché y artefactos de compilación Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Archivos de sistema operativo e IDEs (Windows / VS Code / PyCharm)
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
