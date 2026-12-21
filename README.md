@@ -1,7 +1,5 @@
 # Job Auto-Apply Pipeline
 
-A local, fault-tolerant Python 3.11+ ETL and automation pipeline that aggregates job postings from five job boards, filters and scores candidates against your resume using **Google Gemini Structured Outputs**, and safely executes rate-limited auto-applications on supported local boards with **Playwright**, **SQLite** transactional deduplication, and **Discord** webhook reporting.
-
 ![Python](https://img.shields.io/badge/Python-3.11+-3776AB?logo=python&logoColor=white)
 ![Playwright](https://img.shields.io/badge/Playwright-Async-2EAD33?logo=playwright&logoColor=white)
 ![JobSpy](https://img.shields.io/badge/Scraper-JobSpy-1F2937)
@@ -10,7 +8,16 @@ A local, fault-tolerant Python 3.11+ ETL and automation pipeline that aggregates
 ![SQLite](https://img.shields.io/badge/Database-SQLite-003B57?logo=sqlite&logoColor=white)
 ![Discord](https://img.shields.io/badge/Alerts-Discord%20Webhooks-5865F2?logo=discord&logoColor=white)
 
-## Architecture & Data Flow
+> **Language / Idioma:** [English](#english) | [Español](#espanol)
+
+---
+
+<a id="english"></a>
+## English
+
+A local, fault-tolerant Python 3.11+ ETL and automation pipeline that aggregates job postings from five job boards, filters and scores candidates against your resume using **Google Gemini Structured Outputs**, and safely executes rate-limited auto-applications on supported local boards with **Playwright**, **SQLite** transactional deduplication, and **Discord** webhook reporting.
+
+### Architecture & Data Flow
 
 ```mermaid
 flowchart TD
@@ -29,7 +36,7 @@ flowchart TD
     DB --> Notify["DiscordNotifier (src/notifier.py)\nAsync httpx · Auto-Chunked Embeds"]
 ```
 
-## Key Technical Features
+### Key Technical Features
 
 - **Hybrid Multi-Board Scraping:** Combines `python-jobspy` (public read-only scraping for LinkedIn, Indeed, and Glassdoor) with async Playwright browser automation over a persistent Chromium profile for OCCMundial and Computrabajo.
 - **Two-Stage Cost-Controlled Filtering:** Applies deterministic `$0`-token pre-filters (blocked companies, exclusion keywords, Saturday shifts, tech-stack signals) before invoking `google-genai` with strict Pydantic v2 structured output schemas (`EvaluationResult`, `ScreeningAnswersPayload`).
@@ -37,7 +44,7 @@ flowchart TD
 - **Transactional SQLite Persistence:** Immediately persists every evaluated, skipped, or applied job in `data/jobs.db`, ensuring crash recovery, dry-run evaluation caching, and zero duplicate applications across runs.
 - **Paginated Async Reporting:** Sends summary metrics and categorized job embeds to Discord via `httpx`, automatically chunking payloads to stay within Discord API character and embed limits.
 
-## Project Structure
+### Project Structure
 
 ```text
 job-auto-apply-pipeline/
@@ -61,36 +68,24 @@ job-auto-apply-pipeline/
 └── .env.example                     # Complete environment variable template
 ```
 
-## Quick Start (Local Execution)
-
-### 1. Clone & install dependencies
+### Quick Start (Local Execution)
 
 ```bash
 git clone https://github.com/GeneralMichi/job-auto-apply-pipeline.git
 cd job-auto-apply-pipeline
 python3 -m venv .venv
-source .venv/bin/activate  # On Windows: .venv\Scripts\activate
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
 playwright install chromium
-```
 
-### 2. Configure environment variables & CV files
-
-```bash
 cp .env.example .env
 cp profile/cv_base.example.txt profile/cv_base.txt
 ```
 
-Populate `.env` with your local credentials and preferences (never commit `.env` or personal CVs):
-- **Required credentials:** `GEMINI_API_KEY`, `DISCORD_WEBHOOK_URL`
-- **Search & scoring:** `TARGET_ROLES`, `TARGET_STACK`, `TARGET_LOCATION`, `PREFERRED_WORK_MODES`, `EXCLUDED_COMPANIES`, `EXCLUDED_KEYWORDS`, `MATCH_SCORE_THRESHOLD`
-- **Safety & rate limits:** `MAX_APPLICATIONS_PER_RUN`, `MIN_HUMAN_DELAY_SEC`, `MAX_HUMAN_DELAY_SEC`, `PLAYWRIGHT_HEADLESS`, `GEMINI_RATE_LIMIT_DELAY_SEC`
-- **Bilingual CVs:** Place your resume files at `profile/cv_base.txt`, `profile/cv_es.pdf`, and `profile/cv_en.pdf` (configured via `CV_FILE_PATH`, `CV_PDF_ES`, `CV_PDF_EN`).
-
-### 3. Run the pipeline
+Populate `.env` with your local credentials (`GEMINI_API_KEY`, `DISCORD_WEBHOOK_URL`), target roles/stack, rate limits, and bilingual CV paths (`profile/cv_base.txt`, `profile/cv_es.pdf`, `profile/cv_en.pdf`) without committing secrets.
 
 ```bash
-# 1. One-time interactive browser login to persist OCCMundial & Computrabajo cookies
+# 1. One-time interactive login to persist OCCMundial & Computrabajo cookies
 python -m src.main --setup-login
 
 # 2. Dry run: scrape + Gemini evaluation + SQLite log + Discord report (no applications submitted)
@@ -105,3 +100,24 @@ python -m src.main --retry-apply --min-score 75 --headed
 # Run unit tests
 python -m unittest discover -s tests
 ```
+
+---
+
+<a id="espanol"></a>
+## Español
+
+Pipeline local en **Python 3.11+** tolerante a fallos que recolecta vacantes de **5 portales de empleo** (LinkedIn, Indeed, Glassdoor, OCCMundial y Computrabajo), filtra y evalúa cada oferta contra tu CV mediante **Google Gemini Structured Outputs**, y ejecuta postulaciones automáticas seguras con **Playwright**, deduplicación transaccional en **SQLite** y alertas paginadas en **Discord**.
+
+### Características Técnicas Principales
+
+- **Scraping híbrido multi-portal:** Usa `python-jobspy` (solo lectura pública para LinkedIn, Indeed y Glassdoor, sin riesgo de bloqueo) junto con Playwright asíncrono y perfil persistente de Chromium para OCCMundial y Computrabajo.
+- **Filtrado en dos etapas con control de costos:** Aplica reglas locales de `$0` tokens (empresas bloqueadas, palabras excluyentes, horarios en sábado y señales técnicas) antes de llamar a `google-genai` con esquemas estrictos en Pydantic v2.
+- **Auto-Apply priorizado por valor:** Ordena las vacantes aprobadas por `match_score DESC` para invertir el límite diario (`MAX_APPLICATIONS_PER_RUN`) en las mejores oportunidades, seleccionando automáticamente tu CV en español o inglés y enviando excedentes a `MANUAL_REVIEW`.
+- **Persistencia transaccional en SQLite:** Registra cada vacante al instante en `data/jobs.db` para evitar duplicados y permitir recuperación ante fallos o reintentos (`--retry-apply`).
+- **Notificaciones asíncronas en Discord:** Envía métricas de ejecución y tarjetas paginadas mediante `httpx` respetando los límites de la API de Discord.
+
+### Instalación y Ejecución Local
+
+1. Clona el repositorio, crea el entorno virtual e instala dependencias (`pip install -r requirements.txt` y `playwright install chromium`).
+2. Copia `.env.example` a `.env` y `profile/cv_base.example.txt` a `profile/cv_base.txt`. Configura `GEMINI_API_KEY`, `DISCORD_WEBHOOK_URL`, tus criterios de búsqueda y tus CVs en `profile/` (nunca subas `.env` ni tus CVs reales a Git).
+3. Ejecuta primero `python -m src.main --setup-login`, valida con `python -m src.main --dry-run` y corre en producción con `python -m src.main --run`.
